@@ -313,7 +313,7 @@ hifumi compact -f src/models.rs -s Config --baseline "0.2" --write
 
 ## The name
 
-Named after **Hifumi Ajitani** (阿慈谷 ヒフミ) of [Blue Archive](https://bluearchive.jp/): the field captain of the Make-Up Work Club, the one who takes a scattered, mismatched group and walks it forward one version at a time. Carrying old data into a shape that still makes sense is the whole job here.
+The name `hifumi` comes from the character [Hifumi](https://bluearchive.wiki/wiki/hifumi) in the game [Blue Archive](https://bluearchive.jp/).
 
 ## License
 
