@@ -1,34 +1,23 @@
-<p align="center"><img src="https://raw.githubusercontent.com/celestia-island/celestia-island.github.io/main/res/logos/hifumi.webp" alt="Hifumi" width="240" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/celestia-island/celestia-island.github.io/main/res/logos/hifumi.webp" alt="Hifumi" width="180"/></p>
 
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/celestia-island/hifumi/test.yml)
+<h1 align="center">Hifumi</h1>
 
-## Introduction
+<div align="center">
+<strong>Version your structs, migrate data</strong>
+</div>
 
-A serialization library for migrating data between different versions.
+<div align="center">
 
-The name `hifumi` comes from the character [Hifumi](https://bluearchive.wiki/wiki/hifumi) in the game [Blue Archive](https://bluearchive.jp/).
+[![License: SySL 1.0](https://img.shields.io/badge/license-SySL%201.0-blue)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/celestia-island/hifumi/test.yml)](https://github.com/celestia-island/hifumi/actions/workflows/test.yml)
+
+</div>
+
+hifumi is a serialization library that moves data between versions of the same struct. A `#[version]` attribute generates the older-version structs and the migrations that connect them, so a payload written by an older release still deserializes into today's type.
+
+There is no separate schema language and no registry to run: the version chain lives next to the struct, the compiler checks it, and the same chain can be exported as a self-contained TypeScript migration runner. Adds, removes, renames and re-typed fields each become one `#[migration]` block per hop, and `back:` converters give that chain a reverse direction.
 
 > Still in development, the API may change in the future.
-
-## Quick Start
-
-```rust
-use hifumi::version;
-
-#[version("0.2")]
-#[derive(Debug, Clone, PartialEq)]
-#[migration("0.1" => "0.2" {
-    + (c: i32, d: i32) => e: String { (c + d).to_string() },
-    - f: f32,
-})]
-struct Test {
-    a: i32,
-    b: i32,
-    c: i32,
-    d: i32,
-    e: String,
-}
-```
 
 ## Features
 
@@ -209,7 +198,29 @@ let frame: Vec<u8> = hifumi::wire::to_wire(&doc, &Doc::__HIFUMI_META)?;
 let doc: Doc = hifumi::wire::from_wire(&frame, &Doc::__HIFUMI_META)?;
 ```
 
-## TODO
+## Quick start
+
+```rust
+use hifumi::version;
+
+#[version("0.2")]
+#[derive(Debug, Clone, PartialEq)]
+#[migration("0.1" => "0.2" {
+    + (c: i32, d: i32) => e: String { (c + d).to_string() },
+    - f: f32,
+})]
+struct Test {
+    a: i32,
+    b: i32,
+    c: i32,
+    d: i32,
+    e: String,
+}
+```
+
+## Status
+
+Shipped:
 
 - [x] Support `specta` for TypeScript type export.
 - [x] Export a forward-only TypeScript migration runner from Rust `#[version]` chains (`hifumi export-ts`).
@@ -299,3 +310,11 @@ Drops extinct migrations below a baseline from the source file in place (see [Ba
 ```bash
 hifumi compact -f src/models.rs -s Config --baseline "0.2" --write
 ```
+
+## The name
+
+Named after **Hifumi Ajitani** (阿慈谷 ヒフミ) of [Blue Archive](https://bluearchive.jp/): the field captain of the Make-Up Work Club, the one who takes a scattered, mismatched group and walks it forward one version at a time. Carrying old data into a shape that still makes sense is the whole job here.
+
+## License
+
+SySL-1.0 (Synthetic Source License). See [LICENSE](./LICENSE) or the [SySL website](https://sysl.celestia.world).
