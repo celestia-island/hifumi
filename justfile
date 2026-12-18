@@ -1,4 +1,4 @@
-import "./celestia-devtools.just"
+import? "./.just/celestia-devtools.just"
 
 set shell := ["bash", "-c"]
 # Windows: PowerShell (the 5.1 floor ships with every Windows; pwsh 7 is
