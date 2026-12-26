@@ -12,9 +12,9 @@ jobs:
       # Pin both layers (devtools docs/en/ci/workflows.md): the YAML ref above
       # freezes the workflow file, this freezes the CLI the bootstrap installs.
       devtools-ref: d306573024bdd43dd371896b6c8bca5d783b59de
-      # This repository is private: a hosted job is billed per minute, so the
-      # lint runs on the self-hosted fleet the org variables name (the same
-      # switch commit-msg-lint.yml uses); the hosted fallback only applies
-      # where the variables are unset.
+      # The lane is chosen by the org variables (the same switch
+      # commit-msg-lint.yml uses): private repositories are billed per hosted
+      # minute, which is why the family routes them to the self-hosted fleet,
+      # and where those variables are unset the hosted runner applies.
       runner: ${{ vars.LINT_RUNNER || '["ubuntu-latest"]' }}
       lane: ${{ vars.LINT_LANE || 'hosted' }}
